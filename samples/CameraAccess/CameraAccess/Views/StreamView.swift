@@ -32,12 +32,21 @@ struct StreamView: View {
                 .edgesIgnoringSafeArea(.all)
                 .allowsHitTesting(false)
 
+            // Agent UI overlay (transcripts, proposals, results, history).
+            // Sits at top, hit-test transparent outside its cards.
+            VStack {
+                AgentOverlayView(session: viewModel.agentSession, ptt: viewModel.pttController)
+                Spacer()
+            }
+            .padding(.top, 8)
+
             // Debug telemetry
             DebugOverlayView(info: viewModel.debugInfo, isVisible: viewModel.showDebugOverlay)
 
             // Bottom controls
-            VStack {
+            VStack(spacing: 12) {
                 Spacer()
+                AgentInputBar(session: viewModel.agentSession, ptt: viewModel.pttController)
                 ControlsView(viewModel: viewModel)
             }
             .padding(.all, 24)

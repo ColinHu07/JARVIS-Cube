@@ -47,6 +47,9 @@
 		FC00020001000100FC00000A /* FunnyCubeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC00010001000100FC00000A /* FunnyCubeViewModel.swift */; };
 		FC00020001000100FC00000B /* FunnyCubeOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC00010001000100FC00000B /* FunnyCubeOverlayView.swift */; };
 		FC00020001000100FC00000C /* DebugOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC00010001000100FC00000C /* DebugOverlayView.swift */; };
+		FC00020001000100FC00000D /* AgentSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC00010001000100FC00000D /* AgentSession.swift */; };
+		FC00020001000100FC00000E /* AgentSpeech.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC00010001000100FC00000E /* AgentSpeech.swift */; };
+		FC00020001000100FC00000F /* AgentOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC00010001000100FC00000F /* AgentOverlayView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -122,6 +125,9 @@
 		FC00010001000100FC00000A /* FunnyCubeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FunnyCubeViewModel.swift; sourceTree = "<group>"; };
 		FC00010001000100FC00000B /* FunnyCubeOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FunnyCubeOverlayView.swift; sourceTree = "<group>"; };
 		FC00010001000100FC00000C /* DebugOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugOverlayView.swift; sourceTree = "<group>"; };
+		FC00010001000100FC00000D /* AgentSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSession.swift; sourceTree = "<group>"; };
+		FC00010001000100FC00000E /* AgentSpeech.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSpeech.swift; sourceTree = "<group>"; };
+		FC00010001000100FC00000F /* AgentOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentOverlayView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -198,6 +204,7 @@
 				8FFD605E2E84A2F70035E446 /* DebugMenuView.swift */,
 				FC00010001000100FC00000C /* DebugOverlayView.swift */,
 				FC00010001000100FC00000B /* FunnyCubeOverlayView.swift */,
+				FC00010001000100FC00000F /* AgentOverlayView.swift */,
 				8FD96B722E6F0A9800F56AB1 /* HomeScreenView.swift */,
 				8FFD605F2E84A2F70035E446 /* MainAppView.swift */,
 				8FD96B742E6F0A9800F56AB1 /* PhotoPreviewView.swift */,
@@ -216,6 +223,7 @@
 				FC00030001000100FC000001 /* Video */,
 				FC00030001000100FC000002 /* HandTracking */,
 				FC00030001000100FC000003 /* Cube */,
+				FC00030001000100FC000004 /* Agent */,
 				8FD96B702E6F0A9800F56AB1 /* ViewModels */,
 				8FD96B762E6F0A9800F56AB1 /* Views */,
 				8FD96B772E6F0A9800F56AB1 /* Assets.xcassets */,
@@ -294,6 +302,15 @@
 				FC00010001000100FC000009 /* TransformSmoother.swift */,
 			);
 			path = Cube;
+			sourceTree = "<group>";
+		};
+		FC00030001000100FC000004 /* Agent */ = {
+			isa = PBXGroup;
+			children = (
+				FC00010001000100FC00000D /* AgentSession.swift */,
+				FC00010001000100FC00000E /* AgentSpeech.swift */,
+			);
+			path = Agent;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -473,6 +490,9 @@
 				FC00020001000100FC00000A /* FunnyCubeViewModel.swift in Sources */,
 				FC00020001000100FC00000B /* FunnyCubeOverlayView.swift in Sources */,
 				FC00020001000100FC00000C /* DebugOverlayView.swift in Sources */,
+				FC00020001000100FC00000D /* AgentSession.swift in Sources */,
+				FC00020001000100FC00000E /* AgentSpeech.swift in Sources */,
+				FC00020001000100FC00000F /* AgentOverlayView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

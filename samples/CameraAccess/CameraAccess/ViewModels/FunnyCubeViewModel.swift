@@ -48,6 +48,10 @@ final class FunnyCubeViewModel: ObservableObject {
 
     let cubeController: CubeController
 
+    // Agent UI session (transcripts, proposals, results, history) + push-to-talk.
+    let agentSession: AgentSessionViewModel
+    let pttController: PushToTalkController
+
     private let coordinator: VideoSourceCoordinator
     private let handTrackingService: HandTrackingService
     private let wearables: WearablesInterface
@@ -55,12 +59,16 @@ final class FunnyCubeViewModel: ObservableObject {
     private var frameCount = 0
     private var metaDeviceAvailable = false
     private var deviceStreamTask: Task<Void, Never>?
+    private var didRequestSpeechPermissions = false
 
     init(wearables: WearablesInterface) {
         self.wearables = wearables
         self.coordinator = VideoSourceCoordinator(wearables: wearables)
         self.handTrackingService = HandTrackingService()
         self.cubeController = CubeController()
+        self.agentSession = AgentSessionViewModel()
+        self.pttController = PushToTalkController()
+        self.pttController.bind(session: self.agentSession)
 
         setupCallbacks()
         monitorDevices()
@@ -89,10 +97,16 @@ final class FunnyCubeViewModel: ObservableObject {
             streamingStatus = .stopped
             showErrorMessage("Failed to start any video source")
         }
+
+        // Request mic + speech permissions lazily (first stream start).
+        if !didRequestSpeechPermissions {
+            didRequestSpeechPermissions = true
+            await pttController.ensurePermissions()
+        }
     }
 
     func stopSession() async {
-        NSLog("[Session] stopSession — resetting cube + stream")
+        NSLog("[Session] stopSession — resetting cube + stream + agent")
         coordinator.stop()
         cubeController.resetForNewSession()
         cubeState = .hidden
@@ -100,6 +114,9 @@ final class FunnyCubeViewModel: ObservableObject {
         currentVideoFrame = nil
         hasReceivedFirstFrame = false
         frameCount = 0
+        // Stop any active recording and clear agent state for a fresh next session.
+        pttController.endPress()
+        agentSession.resetForNewSession()
         refreshDebugInfo()
     }
 

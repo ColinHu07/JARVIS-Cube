@@ -48,6 +48,10 @@
 	<string>Needed to connect to Meta AI Glasses</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Camera access is needed for hand tracking and video preview when Meta glasses are not connected.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>The microphone is used so the assistant can hear your push-to-talk requests.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Speech recognition turns your voice into text so the assistant can act on your requests.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>This app needs access to save photos captured from your glasses.</string>
 	<key>UIApplicationSceneManifest</key>
